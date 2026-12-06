@@ -4,14 +4,16 @@ const router = express.Router();
 // This is where we import the controllers we will route
 const tripsController = require('../controllers/trips');
 
-// Define route for our trips endpoint
+// GET and POST /api/trips
 router
     .route('/trips')
-    .get(tripsController.tripsList);
+    .get(tripsController.tripsList)
+    .post(tripsController.tripsAddTrip);
 
-// GET Method routes tripsFindByCode - requires parameter
+// GET and PUT /api/trips/:tripCode
 router
     .route('/trips/:tripCode')
-    .get(tripsController.tripsFindByCode);
+    .get(tripsController.tripsFindByCode)
+    .put(tripsController.tripsUpdateTrip);
 
 module.exports = router;
