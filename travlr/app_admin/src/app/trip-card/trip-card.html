@@ -20,10 +20,16 @@
       {{ trip().description }}
     </p>
 
-    <div>
+    <!-- Only show controls when logged in -->
+    <div *ngIf="isLoggedIn()">
       <button (click)="editTrip(trip())"
               class="btn btn-info">
         Edit Trip
+      </button>
+
+      <button (click)="deleteTrip(trip())"
+              class="btn btn-danger ms-2">
+        Delete Trip
       </button>
     </div>
   </div>

@@ -2,7 +2,9 @@ const mongoose = require('mongoose');
 const Trip = require('../models/travlr'); // Register model
 const Model = mongoose.model('trips');
 
-// GET: /trips - lists all the trips
+// DELETE: /trips/:tripCode - deletes a trip
+// Source: Mongoose. (n.d.). Queries.
+// https://mongoosejs.com/docs/queries.html
 const tripsList = async(req, res) => {
     const q = await Model
         .find({})
@@ -108,9 +110,36 @@ const tripsUpdateTrip = async(req, res) => {
     }
 };
 
+// DELETE: /trips/:tripCode - deletes a trip
+const tripsDeleteTrip = async(req, res) => {
+    try {
+        const q = await Model
+            .findOneAndDelete({ 'code': req.params.tripCode })
+            .exec();
+
+        if(!q) {
+            return res
+                .status(404)
+                .json({ message: 'Trip not found' });
+        } else {
+            return res
+                .status(200)
+                .json(q);
+        }
+
+    } catch (err) {
+        console.log(err);
+
+        return res
+            .status(400)
+            .json(err);
+    }
+};
+
 module.exports = {
     tripsList,
     tripsFindByCode,
     tripsAddTrip,
-    tripsUpdateTrip
+    tripsUpdateTrip,
+    tripsDeleteTrip
 };
